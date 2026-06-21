@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/hms_backend
+    username: root
+    password: "Sillysql1!"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+jwt:
+  secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
+  access-token-expiration: 900000        # 15 minutes (ms)
+  refresh-token-expiration: 604800000    # 7 days     (ms)
+
+logging:
+  level:
+    root: INFO
+    com.hospital.hms: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+paypal:
+  client-id: ATCn_rdsFqX6s3bnje7kAjpAA4djBmDzKKOTgW89tbgdfPvka_YWi433ZnhJFLHAnuCQ53rCQckgMAr5
+  client-secret: EGcSDVFRhVxUn1RCcWyjkIPErJOJHAjA-f8QPc-k5AAS8cT1eT5c7lHVbiySW7aRYWhhwVh7jWpdDYM0
+  mode: sandbox #use 'sandbox' for testing and 'live' for production

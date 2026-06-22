@@ -38,3 +38,10 @@ paypal:
   client-id: ATCn_rdsFqX6s3bnje7kAjpAA4djBmDzKKOTgW89tbgdfPvka_YWi433ZnhJFLHAnuCQ53rCQckgMAr5
   client-secret: EGcSDVFRhVxUn1RCcWyjkIPErJOJHAjA-f8QPc-k5AAS8cT1eT5c7lHVbiySW7aRYWhhwVh7jWpdDYM0
   mode: sandbox #use 'sandbox' for testing and 'live' for production
+
+kashier:
+  merchant-id: MID-47186-789
+  api-key: 63a42233-b6af-4000-a049-54396d5b3397
+  secret-key: cdc44a7da18ec58b7060165e5fcfccf3$dcebb2a653b97ef0717dc4f311a3688a6ebcb33530634e9fc94cd0447a904c2d6803998ffb1f94e9c5fdf9d538903585
+  mode: test #use 'test' and 'live'
+  webhook: https://catalyst-spooky-projector.ngrok-free.dev/kashier/api/kashier/webhook

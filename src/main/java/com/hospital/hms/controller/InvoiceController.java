@@ -4,6 +4,7 @@ import com.hospital.hms.dto.InvoiceDTO;
 import com.hospital.hms.dto.InvoiceItemDTO;
 import com.hospital.hms.dto.PaymentDTO;
 import com.hospital.hms.service.InvoiceService;
+import com.hospital.hms.service.KashierService;
 import com.hospital.hms.service.PaypalService;
 import com.paypal.api.payments.Links;
 import com.paypal.api.payments.Payment;
@@ -28,6 +29,7 @@ public class InvoiceController {
 
     private final InvoiceService invoiceService;
     private final PaypalService paypalService;
+    private final KashierService kashierService;
 
     /** Accountant creates an invoice for a patient */
     @PostMapping
@@ -101,7 +103,7 @@ public class InvoiceController {
 
                 Payment payment = paypalService.createPayment(
                         paymentDto.getAmount(),
-                        "EGP",
+                        "USD",
                         "paypal",
                         "sale",
                         "Invoice #" + id,
@@ -123,7 +125,11 @@ public class InvoiceController {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                         .body(Map.of("error", "PayPal payment creation failed"));
             }
-        }
+        } else if ("INSTAPAY".equals(paymentDto.getPaymentMethod()) ||
+            "KASHIER".equals(paymentDto.getPaymentMethod())) {
+        String url = kashierService.createPaymentUrl(id, paymentDto.getAmount(), "EGP");
+        return ResponseEntity.ok(Map.of("redirectUrl", url));
+    }
 
         // CASH, CARD, INSURANCE — record immediately
         return ResponseEntity.status(HttpStatus.CREATED)

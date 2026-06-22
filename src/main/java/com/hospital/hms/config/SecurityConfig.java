@@ -79,6 +79,11 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/**").permitAll()
                 .requestMatchers("/uploads/**").permitAll()
 
+                //for payment testing--------------------------------------------------
+                    .requestMatchers("/api/paypal/**").permitAll()  // PayPal callbacks must be public
+                    .requestMatchers("/api/invoices/**").permitAll()
+
+
                 // ── Admin only ────────────────────────────────────────────────
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/users/**").hasRole("ADMIN")

@@ -22,17 +22,17 @@ public class KashierController {
 
     @PostMapping("/webhook")
     public ResponseEntity<?> webhook(
-            @RequestBody Map<String, Object> body,
-            @RequestHeader("x-kashier-signature") String signature
+            @RequestBody Map<String, Object> body
     ) {
         // the actual data is nested under "data" key
         Map<String, Object> data = (Map<String, Object>) body.get("data");
+        String receivedHash = body.get("hash").toString();  // ← from body
 
-        // verify signature
-        if (!kashierService.verifyWebhookSignature(data, signature)) {
+        if (kashierService.verifyWebhookSignature(data, receivedHash)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("error", "Invalid signature"));
         }
+
 
         String status = data.get("status").toString();
         String event = body.get("event").toString();

@@ -1,5 +1,6 @@
 package com.hospital.hms.service.implementation;
 
+import com.google.gson.Gson;
 import com.hospital.hms.service.KashierService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,10 +19,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 @Slf4j
@@ -72,7 +70,7 @@ public class KashierServiceImpl implements KashierService {
         body.put("display", "en");
         body.put("allowedMethods", "card,wallet,instapay");
         body.put("merchantRedirect", "https://catalyst-spooky-projector.ngrok-free.dev/api/kashier/payment/success");
-        body.put("serverWebhook", "https://catalyst-spooky-projector.ngrok-free.dev/api/kashier/webhook");
+        body.put("serverWebhook", "https://catalyst-spooky-projector.ngrok-free.dev/webhook-test");
 
         Map<String, Object> customer = new HashMap<>();
         customer.put("email", "test@test.com");
@@ -88,6 +86,7 @@ public class KashierServiceImpl implements KashierService {
         try {
             ResponseEntity<Map> response = restTemplate.postForEntity(url, request, Map.class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                log.info("API Key being sent to Kashier: '{}'", apiKey);
                 // sessionUrl is the redirect URL
                 return response.getBody().get("sessionUrl").toString();
             }
@@ -113,15 +112,21 @@ public class KashierServiceImpl implements KashierService {
             StringBuilder payload = new StringBuilder();
             for (int i = 0; i < signatureKeys.size(); i++) {
                 String key = signatureKeys.get(i);
-                String value = URLEncoder.encode(
+                /*String value = URLEncoder.encode(
                         data.get(key).toString(),
                         StandardCharsets.UTF_8
-                );
+                ).replace("+", "%20");*/
+                String value = data.get(key).toString();
                 payload.append(key).append("=").append(value);
                 if (i < signatureKeys.size() - 1) {
                     payload.append("&");
                 }
             }
+
+
+            log.info("Signature payload: {}", payload.toString());
+            log.info("Received hash: {}", receivedSignature);
+            log.info("API key used: {}", apiKey);
 
             // 3. hash it with your API key
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -132,6 +137,9 @@ public class KashierServiceImpl implements KashierService {
             String computed = new String(
                     Hex.encode(mac.doFinal(payload.toString().getBytes(StandardCharsets.UTF_8)))
             );
+
+            // ADD THIS LOG
+            log.info("Computed hash: {}", computed);
 
             // 4. compare with what Kashier sent
             return computed.equals(receivedSignature);

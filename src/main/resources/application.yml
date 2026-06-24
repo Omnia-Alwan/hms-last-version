@@ -41,7 +41,7 @@ paypal:
 
 kashier:
   merchant-id: MID-47186-789
-  api-key: 63a42233-b6af-4000-a049-54396d5b3397
+  api-key: 40c2565e-5396-45fe-978a-651b8e21a434
   secret-key: cdc44a7da18ec58b7060165e5fcfccf3$dcebb2a653b97ef0717dc4f311a3688a6ebcb33530634e9fc94cd0447a904c2d6803998ffb1f94e9c5fdf9d538903585
   mode: test #use 'test' and 'live'
   webhook: https://catalyst-spooky-projector.ngrok-free.dev/kashier/api/kashier/webhook

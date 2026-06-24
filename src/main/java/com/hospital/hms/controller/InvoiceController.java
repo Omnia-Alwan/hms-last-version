@@ -126,12 +126,13 @@ public class InvoiceController {
                         .body(Map.of("error", "PayPal payment creation failed"));
             }
         } else if ("INSTAPAY".equals(paymentDto.getPaymentMethod()) ||
-            "KASHIER".equals(paymentDto.getPaymentMethod())) {
+            "KASHIER".equals(paymentDto.getPaymentMethod()) ||
+             "CARD".equals(paymentDto.getPaymentMethod())) {
         String url = kashierService.createPaymentUrl(id, paymentDto.getAmount(), "EGP");
         return ResponseEntity.ok(Map.of("redirectUrl", url));
     }
 
-        // CASH, CARD, INSURANCE — record immediately
+        // CASH, INSURANCE — record immediately
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(invoiceService.recordPayment(id, paymentDto));
     }
